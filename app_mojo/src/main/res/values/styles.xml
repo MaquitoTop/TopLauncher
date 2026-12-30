@@ -29,11 +29,9 @@
     </style>
 
     <style name="MojoLauncher.Switch" parent="Widget.AppCompat.CompoundButton.Switch">
-        <item name="track">@drawable/mineknob_track_mask_unfiltered</item>
-        <item name="trackTint">@color/mineknob_track_tint</item>
-        <item name="trackTintMode">multiply</item>
-        <item name="android:thumb">@drawable/mineknob_switch</item>
-        <item name="switchMinWidth">40dp</item>
+        <item name="track">@drawable/lever_track</item>
+        <item name="android:thumb">@drawable/lever_thumb</item>
+        <item name="switchMinWidth">48dp</item>
     </style>
 
     <style name="MojoLauncher.Button" parent="Widget.AppCompat.Button">
