@@ -27,6 +27,7 @@ public class LauncherPreferenceFragment extends PreferenceFragmentCompat impleme
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         view.setBackgroundColor(getResources().getColor(R.color.background_app));
         super.onViewCreated(view, savedInstanceState);
+        getListView().addItemDecoration(new RedstoneWire(requireContext()));
     }
 
     @Override
@@ -72,6 +73,8 @@ public class LauncherPreferenceFragment extends PreferenceFragmentCompat impleme
     @Override
     public void onSharedPreferenceChanged(SharedPreferences p, String s) {
         LauncherPreferences.loadPreferences(getContext());
+        // redraw so the redstone follows the lever
+        if(getView() != null) getListView().postInvalidateDelayed(50);
     }
 
     protected Preference requirePreference(CharSequence key) {
