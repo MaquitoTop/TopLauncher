@@ -29,12 +29,14 @@ import java.util.Arrays;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
 
+import git.artdeell.mojo.authenticator.AuthType;
 import git.artdeell.mojo.authenticator.accounts.Account;
 import git.artdeell.mojo.authenticator.accounts.Accounts;
 import git.artdeell.mojo.prefs.LauncherPreferences;
 
 /** The Play and Skins pages of the landscape menu */
 public class SkinMenu {
+    private static final String BUILT_IN = "builtin:";
     private static final String SELECTED = "toplauncher_selected_skin";
     private final View mRoot;
     private final Context mContext;
@@ -74,7 +76,7 @@ public class SkinMenu {
         File file = new File(folder(), chosen);
         mListButton.setText(R.string.skins_list);
         setListFace(null);
-        if(!chosen.isEmpty() && file.isFile()) {
+        if(!chosen.startsWith(BUILT_IN) && !chosen.isEmpty() && file.isFile()) {
             Bitmap skin = BitmapFactory.decodeFile(file.getAbsolutePath());
             if(skin != null) {
                 mModel.setSkin(skin);
@@ -83,8 +85,8 @@ public class SkinMenu {
             }
         }
         MojoApplication.sExecutorService.execute(() -> {
-            Bitmap skin = accountSkin();
-            if(skin == null) skin = steve();
+            Bitmap skin = chosen.startsWith(BUILT_IN) ? builtIn(chosen.substring(BUILT_IN.length())) : accountSkin();
+            if(skin == null) skin = builtIn("steve");
             Bitmap result = skin;
             Tools.runOnUiThread(() -> {
                 if(request != mRequest) return; // something newer was asked meanwhile
@@ -130,6 +132,7 @@ public class SkinMenu {
         list.setBackgroundColor(Color.rgb(50, 50, 50));
         ScrollView scroll = new ScrollView(mContext);
         scroll.addView(list);
+        scroll.setBackgroundColor(Color.rgb(50, 50, 50)); // fills the whole box, even with few skins
         PopupWindow popup = new PopupWindow(scroll, 260 * dp, 180 * dp, true);
 
         TextView account = row(mContext.getString(R.string.skins_account), dp);
@@ -138,6 +141,16 @@ public class SkinMenu {
             select("");
         });
         list.addView(account);
+
+        // always available, so they have no delete button
+        for(String name : new String[]{"Steve", "Alex"}) {
+            TextView builtInRow = row(name, dp);
+            builtInRow.setOnClickListener(v -> {
+                popup.dismiss();
+                select(BUILT_IN + name.toLowerCase(java.util.Locale.ROOT));
+            });
+            list.addView(builtInRow);
+        }
 
         File[] files = folder().listFiles();
         if(files != null) {
@@ -213,15 +226,19 @@ public class SkinMenu {
         return cache.isFile() ? BitmapFactory.decodeFile(cache.getAbsolutePath()) : null;
     }
 
-    /** Steve is read from a game version the player already downloaded, it is not shipped in the app */
-    private Bitmap steve() {
+    /**
+     * Default skins are not shipped in the app. They are read from a downloaded game version,
+     * or fetched once from the skin service the launcher already uses.
+     */
+    private Bitmap builtIn(String name) {
         File[] versions = new File(Tools.DIR_HOME_VERSION).listFiles();
+        String folder = name.equals("alex") ? "slim" : "wide";
         if(versions != null) for(File version : versions) {
             File jar = new File(version, version.getName() + ".jar");
             if(!jar.isFile()) continue;
             try (ZipFile zip = new ZipFile(jar)) {
-                ZipEntry entry = zip.getEntry("assets/minecraft/textures/entity/player/wide/steve.png");
-                if(entry == null) entry = zip.getEntry("assets/minecraft/textures/entity/steve.png");
+                ZipEntry entry = zip.getEntry("assets/minecraft/textures/entity/player/" + folder + "/" + name + ".png");
+                if(entry == null) entry = zip.getEntry("assets/minecraft/textures/entity/" + name + ".png");
                 if(entry == null) continue;
                 try (InputStream in = zip.getInputStream(entry)) {
                     return BitmapFactory.decodeStream(in);
@@ -229,6 +246,19 @@ public class SkinMenu {
             } catch (IOException e) {
                 Log.w("SkinMenu", "Could not read " + jar, e);
             }
+        }
+        File cache = new File(Tools.DIR_CACHE, "skin-default-" + name + ".png");
+        if(cache.isFile()) return BitmapFactory.decodeFile(cache.getAbsolutePath());
+        try {
+            String account = name.equals("alex") ? "MHF_Alex" : "MHF_Steve";
+            byte[] bytes = IOUtils.toByteArray(new URL(String.format(AuthType.MICROSOFT.skinUrl, account)));
+            Bitmap skin = BitmapFactory.decodeByteArray(bytes, 0, bytes.length);
+            if(skin != null && skin.getWidth() >= 64) {
+                save(skin, cache);
+                return skin;
+            }
+        } catch (IOException e) {
+            Log.w("SkinMenu", "Could not download the default skin", e);
         }
         return placeholder();
     }

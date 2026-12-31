@@ -115,14 +115,14 @@ public class MainMenuFragment extends Fragment {
                 for(Button button : side) {
                     boolean settings = button == mSidebarSettings;
                     int height = button.getHeight();
-                    button.setTextSize(px, height * (settings ? 0.33f : 0.24f));
-                    button.setMaxLines(2);
+                    button.setTextSize(px, height * (settings ? 0.27f : 0.21f));
+                    button.setMaxLines(settings ? 1 : 2);
                     ((com.kdt.mcgui.LauncherMenuButton) button).setIconSize((int) (height * (settings ? 0.85f : 0.62f)));
                     button.setPaddingRelative(height / 8, 0, 0, 0);
                     button.setCompoundDrawablePadding(height / 5);
                 }
                 addSkin.setTextSize(px, mPlayButton.getHeight() * 0.45f);
-                ((android.widget.TextView) view.findViewById(R.id.skin_list_button)).setTextSize(px, mPlayButton.getHeight() * 0.25f);
+                ((android.widget.TextView) view.findViewById(R.id.skin_list_button)).setTextSize(px, mPlayButton.getHeight() * 0.21f);
                 mPlayButton.setPadding(0, 0, 0, 0);
                 mPlayButton.setTextSize(px, mPlayButton.getHeight() * 0.7f);
             });

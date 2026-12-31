@@ -1,5 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item><shape><solid android:color="#000000"/></shape></item>
-    <item android:bottom="2dp" android:right="2dp" android:left="1dp"><shape><solid android:color="#505050"/></shape></item>
-</layer-list>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true">
+        <layer-list>
+            <item><shape><solid android:color="#000000"/></shape></item>
+            <item android:left="2dp" android:top="2dp" android:right="2dp" android:bottom="2dp"><shape><solid android:color="#363636"/></shape></item>
+            <item android:left="2dp" android:top="2dp" android:right="2dp" android:bottom="7dp"><shape><solid android:color="#4A4A4A"/></shape></item>
+            <item android:left="2dp" android:top="5dp" android:right="2dp" android:bottom="7dp"><shape><solid android:color="#424242"/></shape></item>
+        </layer-list>
+    </item>
+    <item>
+        <layer-list>
+            <item><shape><solid android:color="#000000"/></shape></item>
+            <item android:left="2dp" android:top="2dp" android:right="2dp" android:bottom="2dp"><shape><solid android:color="#303030"/></shape></item>
+            <item android:left="2dp" android:top="2dp" android:right="2dp" android:bottom="7dp"><shape><solid android:color="#858585"/></shape></item>
+            <item android:left="2dp" android:top="5dp" android:right="2dp" android:bottom="7dp"><shape><solid android:color="#505050"/></shape></item>
+        </layer-list>
+    </item>
+</selector>

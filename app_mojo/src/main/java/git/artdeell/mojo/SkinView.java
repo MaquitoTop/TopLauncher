@@ -47,15 +47,19 @@ public class SkinView extends View {
         List<Face> faces = new ArrayList<>();
         part(faces, 0, 28, 8, 8, 8, 0, 0, 0);
         part(faces, 0, 18, 8, 12, 4, 16, 16, 0);
-        part(faces, -6, 18, 4, 12, 4, 40, 16, 0);
-        part(faces, 6, 18, 4, 12, 4, modern ? 32 : 40, modern ? 48 : 16, 0);
+        // slim skins leave the last columns of the arm empty
+        int hd = mSkin.getWidth() / 64;
+        int arm = modern && (mSkin.getPixel(55 * hd, 20 * hd) >>> 24) == 0 ? 3 : 4;
+        float side = 4 + arm / 2f;
+        part(faces, -side, 18, arm, 12, 4, 40, 16, 0);
+        part(faces, side, 18, arm, 12, 4, modern ? 32 : 40, modern ? 48 : 16, 0);
         part(faces, -2, 6, 4, 12, 4, 0, 16, 0);
         part(faces, 2, 6, 4, 12, 4, modern ? 16 : 0, modern ? 48 : 16, 0);
         if(modern) { // second layer: hat, jacket, sleeves and trousers
             part(faces, 0, 28, 8, 8, 8, 32, 0, 0.5f);
             part(faces, 0, 18, 8, 12, 4, 16, 32, 0.3f);
-            part(faces, -6, 18, 4, 12, 4, 40, 32, 0.3f);
-            part(faces, 6, 18, 4, 12, 4, 48, 48, 0.3f);
+            part(faces, -side, 18, arm, 12, 4, 40, 32, 0.3f);
+            part(faces, side, 18, arm, 12, 4, 48, 48, 0.3f);
             part(faces, -2, 6, 4, 12, 4, 0, 32, 0.3f);
             part(faces, 2, 6, 4, 12, 4, 0, 48, 0.3f);
         }
