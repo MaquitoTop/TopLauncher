@@ -62,12 +62,24 @@ public class LauncherActivity extends BaseActivity {
     private final FragmentManager.FragmentLifecycleCallbacks mFragmentCallbackListener = new FragmentManager.FragmentLifecycleCallbacks() {
         @Override
         public void onFragmentResumed(@NonNull FragmentManager fm, @NonNull Fragment f) {
-            boolean sidebar = getResources().getConfiguration().orientation
+            // child or headless fragments also resume, so look at what is really on screen
+            Fragment current = getSupportFragmentManager().findFragmentById(R.id.container_fragment);
+            boolean main = (current != null ? current : f) instanceof MainMenuFragment;
+            mSettingsButton.setImageDrawable(ContextCompat.getDrawable(getBaseContext(),
+                    main ? R.drawable.ic_px_sliders : R.drawable.ic_px_home));
+            boolean land = getResources().getConfiguration().orientation
                     == android.content.res.Configuration.ORIENTATION_LANDSCAPE;
-            mSettingsButton.setVisibility(sidebar && f instanceof MainMenuFragment
+            mSettingsButton.setVisibility(land && main
                     ? android.view.View.INVISIBLE : android.view.View.VISIBLE);
-            mSettingsButton.setImageDrawable(ContextCompat.getDrawable(getBaseContext(), f instanceof MainMenuFragment
-                    ? R.drawable.ic_px_sliders : R.drawable.ic_px_home));
+            android.view.View tabPlay = findViewById(R.id.tab_play);
+            android.view.View tabSkins = findViewById(R.id.tab_skins);
+            if(tabPlay != null) {
+                tabPlay.setVisibility(main ? android.view.View.VISIBLE : android.view.View.GONE);
+                tabSkins.setVisibility(main ? android.view.View.VISIBLE : android.view.View.GONE);
+                tabSkins.setOnClickListener(v -> android.widget.Toast.makeText(v.getContext(),
+                        "Skins: em breve", android.widget.Toast.LENGTH_SHORT).show());
+                findViewById(R.id.account_spinner).setBackgroundColor(0xFF505050);
+            }
         }
     };
 

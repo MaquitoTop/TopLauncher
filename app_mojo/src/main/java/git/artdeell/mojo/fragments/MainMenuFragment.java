@@ -62,13 +62,20 @@ public class MainMenuFragment extends Fragment {
         Button mSidebarSettings = view.findViewById(R.id.sidebar_settings);
         if(mSidebarSettings != null) { // only the landscape menu has a sidebar
             mSidebarSettings.setOnClickListener(v -> requireActivity().findViewById(R.id.setting_button).performClick());
-            for(Button button : new Button[]{mCustomControlButton, mInstallJarButton, mShareLogsButton, mOpenDirectoryButton, mSidebarSettings}) {
-                button.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, getResources().getDimension(R.dimen._9ssp));
-                int padding = getResources().getDimensionPixelSize(R.dimen._8sdp);
-                button.setPaddingRelative(padding, 0, 0, 0);
-                button.setCompoundDrawablePadding(padding);
-            }
-            mPlayButton.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, getResources().getDimension(R.dimen._24ssp));
+            Button[] side = {mCustomControlButton, mInstallJarButton, mShareLogsButton, mOpenDirectoryButton, mSidebarSettings};
+            // sizes follow the screen, so the menu keeps the same proportions on any phone
+            view.post(() -> {
+                int px = android.util.TypedValue.COMPLEX_UNIT_PX;
+                for(Button button : side) {
+                    button.setTextSize(px, button.getHeight() * 0.23f);
+                    button.setMaxLines(2);
+                    int padding = button.getHeight() / 6;
+                    button.setPaddingRelative(padding, 0, 0, 0);
+                    button.setCompoundDrawablePadding(padding);
+                }
+                mPlayButton.setPadding(0, 0, 0, 0);
+                mPlayButton.setTextSize(px, mPlayButton.getHeight() * 0.7f);
+            });
         }
 
         mNewsButton.setOnClickListener(v -> Tools.openURL(requireActivity(), Tools.URL_HOME));
