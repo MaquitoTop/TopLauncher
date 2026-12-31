@@ -121,7 +121,17 @@ public class AccountSpinner extends AppCompatSpinner implements LoginListener, A
 
 
 
+    private static Runnable sUnregisterPrevious;
+
     private void init() {
+        // an old spinner left registered would save every new account a second time
+        if(sUnregisterPrevious != null) sUnregisterPrevious.run();
+        sUnregisterPrevious = () -> {
+            ExtraCore.removeExtraListenerFromValue(ExtraConstants.MOJANG_LOGIN_TODO, mMojangLoginListener);
+            ExtraCore.removeExtraListenerFromValue(ExtraConstants.MICROSOFT_LOGIN_TODO, mMicrosoftLoginListener);
+            ExtraCore.removeExtraListenerFromValue(ExtraConstants.ELYBY_LOGIN_TODO, mElyByLoginListener);
+            ExtraCore.removeExtraListenerFromValue(ExtraConstants.REFRESH_ACCOUNT_SPINNER, mRefreshAccountsListener);
+        };
         mAdapter = new Adapter(getContext());
         setAdapter(mAdapter);
         setOnItemSelectedListener(this);
@@ -195,7 +205,7 @@ public class AccountSpinner extends AppCompatSpinner implements LoginListener, A
         super.onDraw(canvas);
         float bottom = getHeight() - mLoginBarPaint.getStrokeWidth()/2;
         float lineFillPercent = (mLoginStep / mMaxSteps);
-        canvas.drawLine(0, bottom, lineFillPercent * getWidth(), bottom, mLoginBarPaint);
+        if(mLoginStep < mMaxSteps) canvas.drawLine(0, bottom, lineFillPercent * getWidth(), bottom, mLoginBarPaint);
     }
 
     @Override
@@ -335,8 +345,13 @@ public class AccountSpinner extends AppCompatSpinner implements LoginListener, A
                 mSkinHeadCache.put(headCacheHash, accountHead);
             }
 
-            textview.setText(account.username);
-            textview.setCompoundDrawablesRelative(accountHead, null, authType, null);
+            String kind = account.authType == AuthType.MICROSOFT ? "Microsoft"
+                    : account.authType == AuthType.ELY_BY ? "Ely.by"
+                    : getContext().getString(R.string.account_offline);
+            android.text.SpannableString label = new android.text.SpannableString(account.username + "\n" + kind);
+            label.setSpan(new android.text.style.RelativeSizeSpan(0.8f), account.username.length(), label.length(), 0);
+            textview.setText(label);
+            textview.setCompoundDrawablesRelative(accountHead, null, null, null);
         }
 
         private void showDeleteDialog(Context context, int position) {

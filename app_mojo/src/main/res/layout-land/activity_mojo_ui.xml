@@ -32,12 +32,15 @@
 
 
 
+    <View android:id="@+id/top_bar_bg" android:layout_width="0dp" android:layout_height="0dp" android:background="#1A1A1A"
+        app:layout_constraintStart_toEndOf="@id/account_spinner" app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/account_spinner" app:layout_constraintBottom_toBottomOf="@id/account_spinner"/>
     <TextView android:id="@+id/tab_play" android:layout_width="wrap_content" android:layout_height="0dp"
-        android:text="Jogar" android:textSize="@dimen/_14ssp" android:textColor="#FFFFFF" android:gravity="center"
-        android:layout_marginStart="@dimen/_22sdp" android:drawableBottom="@drawable/tab_line"
+        android:text="@string/top_play" android:textSize="@dimen/_17ssp" android:textColor="#FFFFFF" android:gravity="center"
+        android:layout_marginStart="@dimen/_22sdp" android:background="@drawable/tab_line"
         app:layout_constraintStart_toEndOf="@id/account_spinner" app:layout_constraintTop_toTopOf="@id/account_spinner" app:layout_constraintBottom_toBottomOf="@id/account_spinner"/>
     <TextView android:id="@+id/tab_skins" android:layout_width="wrap_content" android:layout_height="0dp"
-        android:text="Skins" android:textSize="@dimen/_14ssp" android:textColor="#777777" android:gravity="center"
+        android:text="Skins" android:textSize="@dimen/_17ssp" android:textColor="#777777" android:gravity="center"
         android:layout_marginStart="@dimen/_22sdp" 
         app:layout_constraintStart_toEndOf="@id/tab_play" app:layout_constraintTop_toTopOf="@id/account_spinner" app:layout_constraintBottom_toBottomOf="@id/account_spinner"/>
 

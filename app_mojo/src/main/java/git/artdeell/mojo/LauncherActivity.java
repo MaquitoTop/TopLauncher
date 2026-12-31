@@ -69,16 +69,19 @@ public class LauncherActivity extends BaseActivity {
                     main ? R.drawable.ic_px_sliders : R.drawable.ic_px_home));
             boolean land = getResources().getConfiguration().orientation
                     == android.content.res.Configuration.ORIENTATION_LANDSCAPE;
-            mSettingsButton.setVisibility(land && main
-                    ? android.view.View.INVISIBLE : android.view.View.VISIBLE);
-            android.view.View tabPlay = findViewById(R.id.tab_play);
-            android.view.View tabSkins = findViewById(R.id.tab_skins);
-            if(tabPlay != null) {
-                tabPlay.setVisibility(main ? android.view.View.VISIBLE : android.view.View.GONE);
-                tabSkins.setVisibility(main ? android.view.View.VISIBLE : android.view.View.GONE);
-                tabSkins.setOnClickListener(v -> android.widget.Toast.makeText(v.getContext(),
-                        "Skins: em breve", android.widget.Toast.LENGTH_SHORT).show());
+            // in landscape the sidebar replaces the gear, and other screens use the whole display
+            mSettingsButton.setBackground(null);
+            mSettingsButton.setVisibility(land ? android.view.View.GONE : android.view.View.VISIBLE);
+            if(land) {
+                int shown = main ? android.view.View.VISIBLE : android.view.View.GONE;
+                for(int id : new int[]{R.id.account_spinner, R.id.top_bar_bg, R.id.tab_play, R.id.tab_skins}) {
+                    findViewById(id).setVisibility(shown);
+                }
                 findViewById(R.id.account_spinner).setBackgroundColor(0xFF505050);
+                findViewById(R.id.tab_skins).setOnClickListener(v -> {
+                    Fragment menu = getSupportFragmentManager().findFragmentById(R.id.container_fragment);
+                    if(menu instanceof MainMenuFragment) ((MainMenuFragment) menu).pickSkin();
+                });
             }
         }
     };

@@ -30,6 +30,13 @@ public class LauncherMenuButton extends ExtendedButton {
     }
 
 
+    public void setIconSize(int px) {
+        int[] sizes = getExtendedViewData().getSizeCompounds();
+        sizes[0] = px;
+        getExtendedViewData().setSizeCompounds(sizes);
+        postProcessDrawables();
+    }
+
     /** Set style stuff */
     private void setSettings(){
         Resources resources = getContext().getResources();

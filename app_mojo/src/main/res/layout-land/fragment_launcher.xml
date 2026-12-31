@@ -8,54 +8,57 @@
     <com.kdt.mcgui.LauncherMenuButton
         android:id="@+id/custom_control_button" style="@style/LauncherMenuButton.Universal"
         android:layout_width="0dp" android:layout_height="0dp" app:layout_constraintHeight_percent="0.1"
-        android:background="@drawable/side_item"
+        android:layout_margin="0dp" android:background="@drawable/side_item"
         android:drawableStart="@drawable/ic_px_gamepad" android:text="@string/mcl_option_customcontrol"
         app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="@id/side_bg"
         app:layout_constraintTop_toTopOf="parent" />
     <com.kdt.mcgui.LauncherMenuButton
         android:id="@+id/install_jar_button" style="@style/LauncherMenuButton.Universal"
         android:layout_width="0dp" android:layout_height="0dp" app:layout_constraintHeight_percent="0.1"
-        android:background="@drawable/side_item"
+        android:layout_margin="0dp" android:background="@drawable/side_item"
         android:drawableStart="@drawable/ic_px_java_run" android:text="@string/main_install_jar_file"
         app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="@id/side_bg"
         app:layout_constraintTop_toBottomOf="@id/custom_control_button" />
     <com.kdt.mcgui.LauncherMenuButton
         android:id="@+id/share_logs_button" style="@style/LauncherMenuButton.Universal"
         android:layout_width="0dp" android:layout_height="0dp" app:layout_constraintHeight_percent="0.1"
-        android:background="@drawable/side_item"
+        android:layout_margin="0dp" android:background="@drawable/side_item"
         android:drawableStart="@drawable/ic_px_sharelog" android:text="@string/main_share_logs"
         app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="@id/side_bg"
         app:layout_constraintTop_toBottomOf="@id/install_jar_button" />
     <com.kdt.mcgui.LauncherMenuButton
         android:id="@+id/open_files_button" style="@style/LauncherMenuButton.Universal"
         android:layout_width="0dp" android:layout_height="0dp" app:layout_constraintHeight_percent="0.1"
-        android:background="@drawable/side_item"
+        android:layout_margin="0dp" android:background="@drawable/side_item"
         android:drawableStart="@drawable/ic_px_folder" android:text="@string/mcl_button_open_directory"
         app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="@id/side_bg"
         app:layout_constraintTop_toBottomOf="@id/share_logs_button" />
     <com.kdt.mcgui.LauncherMenuButton
         android:id="@+id/sidebar_settings" style="@style/LauncherMenuButton.Universal"
         android:layout_width="0dp" android:layout_height="0dp" app:layout_constraintHeight_percent="0.1"
-        android:background="@drawable/side_item"
-        android:drawableStart="@drawable/ic_px_sliders" android:text="Configurações"
+        android:layout_margin="0dp" android:background="@drawable/side_item"
+        android:drawableStart="@drawable/ic_px_sliders" android:text="@string/sidebar_settings_label"
         app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="@id/side_bg"
         app:layout_constraintBottom_toBottomOf="parent" />
     <com.kdt.mcgui.LauncherMenuButton
         android:id="@+id/news_button" style="@style/LauncherMenuButton.Universal"
         android:layout_width="0dp" android:layout_height="0dp" app:layout_constraintHeight_percent="0.1"
-        android:background="@drawable/side_item"
+        android:layout_margin="0dp" android:background="@drawable/side_item"
         android:drawableStart="@drawable/ic_px_book" android:text="@string/mcl_tab_wiki"
         app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="@id/side_bg"
         app:layout_constraintTop_toBottomOf="@id/open_files_button" android:visibility="gone"/>
     <com.kdt.mcgui.LauncherMenuButton
         android:id="@+id/social_media_button" style="@style/LauncherMenuButton.Universal"
         android:layout_width="0dp" android:layout_height="0dp" app:layout_constraintHeight_percent="0.1"
-        android:background="@drawable/side_item"
+        android:layout_margin="0dp" android:background="@drawable/side_item"
         android:drawableStart="@drawable/ic_social_media" android:text="@string/mcl_button_social_media"
         app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="@id/side_bg"
         app:layout_constraintTop_toBottomOf="@id/open_files_button" android:visibility="gone"/>
-    <ImageView android:layout_width="0dp" android:layout_height="0dp" android:src="@drawable/menu_skin"
+    <ImageView android:id="@+id/menu_skin_image" android:layout_width="0dp" android:layout_height="0dp" android:src="@drawable/menu_skin"
         android:scaleType="fitCenter" app:layout_constraintStart_toEndOf="@id/side_bg" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintWidth_percent="0.156" app:layout_constraintHeight_percent="0.507"
+        app:layout_constraintHorizontal_bias="0.5" app:layout_constraintVertical_bias="0.244"/>
+    <git.artdeell.mojo.SkinView android:id="@+id/menu_skin_3d" android:visibility="gone" android:layout_width="0dp" android:layout_height="0dp" 
+         app:layout_constraintStart_toEndOf="@id/side_bg" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintWidth_percent="0.156" app:layout_constraintHeight_percent="0.507"
         app:layout_constraintHorizontal_bias="0.5" app:layout_constraintVertical_bias="0.244"/>
     <View android:id="@+id/_background_display_view" android:layout_width="0dp" android:layout_height="0dp"
         android:background="#1A1A1A" app:layout_constraintStart_toEndOf="@id/side_bg" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintHeight_percent="0.228" app:layout_constraintVertical_bias="1"/>

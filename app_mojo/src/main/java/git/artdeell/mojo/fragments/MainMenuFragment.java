@@ -42,6 +42,40 @@ public class MainMenuFragment extends Fragment {
                 if(data != null) Tools.launchModInstaller(requireContext(), data);
             });
 
+    private final ActivityResultLauncher<String> mSkinPicker =
+            registerForActivityResult(new androidx.activity.result.contract.ActivityResultContracts.GetContent(), uri -> {
+                if(uri == null || getView() == null) return;
+                try (java.io.InputStream in = requireContext().getContentResolver().openInputStream(uri)) {
+                    android.graphics.Bitmap skin = android.graphics.BitmapFactory.decodeStream(in);
+                    if(skin == null || skin.getWidth() != 64 || (skin.getHeight() != 64 && skin.getHeight() != 32)) {
+                        Toast.makeText(requireContext(), "Skin PNG 64x64 / 64x32", Toast.LENGTH_LONG).show();
+                        return;
+                    }
+                    try (java.io.OutputStream out = new java.io.FileOutputStream(skinFile())) {
+                        skin.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, out);
+                    }
+                    showSkin(getView());
+                } catch (java.io.IOException e) {
+                    Tools.showError(requireContext(), e);
+                }
+            });
+
+    public void pickSkin() {
+        mSkinPicker.launch("image/png");
+    }
+
+    private File skinFile() {
+        return new File(requireContext().getFilesDir(), "toplauncher_skin.png");
+    }
+
+    private void showSkin(View view) {
+        git.artdeell.mojo.SkinView model = view.findViewById(R.id.menu_skin_3d);
+        if(model == null || !skinFile().isFile()) return;
+        model.setSkin(android.graphics.BitmapFactory.decodeFile(skinFile().getAbsolutePath()));
+        model.setVisibility(View.VISIBLE);
+        view.findViewById(R.id.menu_skin_image).setVisibility(View.GONE);
+    }
+
     public MainMenuFragment(){
         super(R.layout.fragment_launcher);
     }
@@ -64,14 +98,17 @@ public class MainMenuFragment extends Fragment {
             mSidebarSettings.setOnClickListener(v -> requireActivity().findViewById(R.id.setting_button).performClick());
             Button[] side = {mCustomControlButton, mInstallJarButton, mShareLogsButton, mOpenDirectoryButton, mSidebarSettings};
             // sizes follow the screen, so the menu keeps the same proportions on any phone
+            showSkin(view);
             view.post(() -> {
                 int px = android.util.TypedValue.COMPLEX_UNIT_PX;
                 for(Button button : side) {
-                    button.setTextSize(px, button.getHeight() * 0.23f);
+                    boolean settings = button == mSidebarSettings;
+                    int height = button.getHeight();
+                    button.setTextSize(px, height * (settings ? 0.33f : 0.24f));
                     button.setMaxLines(2);
-                    int padding = button.getHeight() / 6;
-                    button.setPaddingRelative(padding, 0, 0, 0);
-                    button.setCompoundDrawablePadding(padding);
+                    ((com.kdt.mcgui.LauncherMenuButton) button).setIconSize((int) (height * (settings ? 0.85f : 0.62f)));
+                    button.setPaddingRelative(height / 8, 0, 0, 0);
+                    button.setCompoundDrawablePadding(height / 5);
                 }
                 mPlayButton.setPadding(0, 0, 0, 0);
                 mPlayButton.setTextSize(px, mPlayButton.getHeight() * 0.7f);
