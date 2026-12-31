@@ -42,6 +42,8 @@ public class MainMenuFragment extends Fragment {
                 if(data != null) Tools.launchModInstaller(requireContext(), data);
             });
 
+    private git.artdeell.mojo.SkinMenu mSkinMenu;
+
     private final ActivityResultLauncher<String> mSkinPicker =
             registerForActivityResult(new androidx.activity.result.contract.ActivityResultContracts.GetContent(), uri -> {
                 if(uri == null || getView() == null) return;
@@ -61,7 +63,6 @@ public class MainMenuFragment extends Fragment {
         mSkinPicker.launch("image/png");
     }
 
-    private git.artdeell.mojo.SkinMenu mSkinMenu;
     private final android.content.SharedPreferences.OnSharedPreferenceChangeListener mAccountListener =
             (preferences, key) -> {
                 if("selected_account_file".equals(key) && mSkinMenu != null) Tools.runOnUiThread(() -> {
