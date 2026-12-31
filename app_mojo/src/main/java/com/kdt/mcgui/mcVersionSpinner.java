@@ -1,7 +1,5 @@
 package com.kdt.mcgui;
 
-import static android.view.ViewGroup.LayoutParams.MATCH_PARENT;
-
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.os.Build;
@@ -123,7 +121,6 @@ public class mcVersionSpinner extends ExtendedTextView {
 
         // Popup window behavior
         setOnClickListener(new OnClickListener() {
-            final int offset = -getContext().getResources().getDimensionPixelOffset(R.dimen._4sdp);
             @Override
             public void onClick(View v) {
                 if(mPopupWindow == null) getPopupWindow();
@@ -132,7 +129,8 @@ public class mcVersionSpinner extends ExtendedTextView {
                     mPopupWindow.dismiss();
                     return;
                 }
-                mPopupWindow.showAsDropDown(mcVersionSpinner.this, 0, offset);
+                // open right above the selector, like the skin list
+                mPopupWindow.showAsDropDown(mcVersionSpinner.this, 0, -(getHeight() + mPopupWindow.getHeight()));
                 // Post() is required for the layout inflation phase
                 post(() -> mListView.setSelection(mSelectedIndex));
             }
@@ -164,7 +162,9 @@ public class mcVersionSpinner extends ExtendedTextView {
             }
         });
 
-        mPopupWindow = new PopupWindow(mListView, MATCH_PARENT, getContext().getResources().getDimensionPixelOffset(R.dimen._184sdp));
+        float density = getResources().getDisplayMetrics().density;
+        mListView.setBackgroundColor(0xFF323232);
+        mPopupWindow = new PopupWindow(mListView, (int) (260 * density), (int) (180 * density));
         mPopupWindow.setElevation(5);
         mPopupWindow.setClippingEnabled(false);
 
