@@ -59,6 +59,18 @@ public class MainMenuFragment extends Fragment {
         Button mPlayButton = view.findViewById(R.id.play_button);
         mVersionSpinner = view.findViewById(R.id.mc_version_spinner);
 
+        Button mSidebarSettings = view.findViewById(R.id.sidebar_settings);
+        if(mSidebarSettings != null) { // only the landscape menu has a sidebar
+            mSidebarSettings.setOnClickListener(v -> requireActivity().findViewById(R.id.setting_button).performClick());
+            for(Button button : new Button[]{mCustomControlButton, mInstallJarButton, mShareLogsButton, mOpenDirectoryButton, mSidebarSettings}) {
+                button.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, getResources().getDimension(R.dimen._9ssp));
+                int padding = getResources().getDimensionPixelSize(R.dimen._8sdp);
+                button.setPaddingRelative(padding, 0, 0, 0);
+                button.setCompoundDrawablePadding(padding);
+            }
+            mPlayButton.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, getResources().getDimension(R.dimen._24ssp));
+        }
+
         mNewsButton.setOnClickListener(v -> Tools.openURL(requireActivity(), Tools.URL_HOME));
         mDiscordButton.setOnClickListener(v -> Tools.openURL(requireActivity(), getString(R.string.social_media_invite)));
         mCustomControlButton.setOnClickListener(v -> startActivity(new Intent(requireContext(), CustomControlsActivity.class)));

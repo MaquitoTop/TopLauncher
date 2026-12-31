@@ -8,7 +8,7 @@
 
     <com.kdt.mcgui.AccountSpinner
         android:id="@+id/account_spinner"
-        android:layout_width="match_parent"
+        android:layout_width="@dimen/_140sdp"
         android:layout_height="@dimen/_42sdp"
 
         android:dropDownWidth="wrap_content"
