@@ -569,4 +569,8 @@
     <string name="top_play">Play</string>
     <string name="sidebar_settings_label">Settings</string>
     <string name="account_offline">Offline account</string>
+    <string name="skins_add">Add Skin</string>
+    <string name="skins_list">List of skins</string>
+    <string name="skins_delete">Delete this skin?</string>
+    <string name="skins_account">Account skin</string>
 </resources>

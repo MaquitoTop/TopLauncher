@@ -78,13 +78,28 @@ public class LauncherActivity extends BaseActivity {
                     findViewById(id).setVisibility(shown);
                 }
                 findViewById(R.id.account_spinner).setBackgroundColor(0xFF505050);
-                findViewById(R.id.tab_skins).setOnClickListener(v -> {
-                    Fragment menu = getSupportFragmentManager().findFragmentById(R.id.container_fragment);
-                    if(menu instanceof MainMenuFragment) ((MainMenuFragment) menu).pickSkin();
-                });
+                findViewById(R.id.tab_play).setOnClickListener(v -> selectTab(false));
+                findViewById(R.id.tab_skins).setOnClickListener(v -> selectTab(true));
+                if(main) styleTabs(false);
             }
         }
     };
+
+    private void selectTab(boolean skins) {
+        Fragment menu = getSupportFragmentManager().findFragmentById(R.id.container_fragment);
+        if(!(menu instanceof MainMenuFragment)) return;
+        styleTabs(skins);
+        ((MainMenuFragment) menu).showSkinsTab(skins);
+    }
+
+    private void styleTabs(boolean skins) {
+        android.widget.TextView play = findViewById(R.id.tab_play);
+        android.widget.TextView skinsTab = findViewById(R.id.tab_skins);
+        play.setTextColor(skins ? 0xFF777777 : 0xFFFFFFFF);
+        skinsTab.setTextColor(skins ? 0xFFFFFFFF : 0xFF777777);
+        play.setBackgroundResource(skins ? 0 : R.drawable.tab_line);
+        skinsTab.setBackgroundResource(skins ? R.drawable.tab_line : 0);
+    }
 
     /* Listener for the back button in settings */
     private final ExtraListener<String> mBackPreferenceListener = (key, value) -> {

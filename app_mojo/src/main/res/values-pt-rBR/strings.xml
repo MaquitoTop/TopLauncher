@@ -367,4 +367,8 @@
     <string name="top_play">Jogar</string>
     <string name="sidebar_settings_label">Configurações</string>
     <string name="account_offline">Conta offline</string>
+    <string name="skins_add">Adicionar skin</string>
+    <string name="skins_list">Lista de skins</string>
+    <string name="skins_delete">Excluir esta skin?</string>
+    <string name="skins_account">Skin da conta</string>
 </resources>

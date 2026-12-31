@@ -51,10 +51,7 @@ public class MainMenuFragment extends Fragment {
                         Toast.makeText(requireContext(), "Skin PNG 64x64 / 64x32", Toast.LENGTH_LONG).show();
                         return;
                     }
-                    try (java.io.OutputStream out = new java.io.FileOutputStream(skinFile())) {
-                        skin.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, out);
-                    }
-                    showSkin(getView());
+                    if(mSkinMenu != null) mSkinMenu.add(skin);
                 } catch (java.io.IOException e) {
                     Tools.showError(requireContext(), e);
                 }
@@ -64,16 +61,23 @@ public class MainMenuFragment extends Fragment {
         mSkinPicker.launch("image/png");
     }
 
-    private File skinFile() {
-        return new File(requireContext().getFilesDir(), "toplauncher_skin.png");
+    private git.artdeell.mojo.SkinMenu mSkinMenu;
+    private final android.content.SharedPreferences.OnSharedPreferenceChangeListener mAccountListener =
+            (preferences, key) -> {
+                if("selected_account_file".equals(key) && mSkinMenu != null) Tools.runOnUiThread(() -> {
+                    if(mSkinMenu != null) mSkinMenu.refresh();
+                });
+            };
+
+    public void showSkinsTab(boolean skins) {
+        if(mSkinMenu != null) mSkinMenu.showTab(skins);
     }
 
-    private void showSkin(View view) {
-        git.artdeell.mojo.SkinView model = view.findViewById(R.id.menu_skin_3d);
-        if(model == null || !skinFile().isFile()) return;
-        model.setSkin(android.graphics.BitmapFactory.decodeFile(skinFile().getAbsolutePath()));
-        model.setVisibility(View.VISIBLE);
-        view.findViewById(R.id.menu_skin_image).setVisibility(View.GONE);
+    @Override
+    public void onDestroyView() {
+        git.artdeell.mojo.prefs.LauncherPreferences.DEFAULT_PREF.unregisterOnSharedPreferenceChangeListener(mAccountListener);
+        mSkinMenu = null;
+        super.onDestroyView();
     }
 
     public MainMenuFragment(){
@@ -98,7 +102,13 @@ public class MainMenuFragment extends Fragment {
             mSidebarSettings.setOnClickListener(v -> requireActivity().findViewById(R.id.setting_button).performClick());
             Button[] side = {mCustomControlButton, mInstallJarButton, mShareLogsButton, mOpenDirectoryButton, mSidebarSettings};
             // sizes follow the screen, so the menu keeps the same proportions on any phone
-            showSkin(view);
+            mSkinMenu = new git.artdeell.mojo.SkinMenu(view);
+            mSkinMenu.showTab(false);
+            git.artdeell.mojo.prefs.LauncherPreferences.DEFAULT_PREF.registerOnSharedPreferenceChangeListener(mAccountListener);
+            Button addSkin = view.findViewById(R.id.add_skin_button);
+            addSkin.setBackgroundColor(0xFF505050);
+            addSkin.setTextColor(0xFFFFFFFF);
+            addSkin.setOnClickListener(v -> pickSkin());
             view.post(() -> {
                 int px = android.util.TypedValue.COMPLEX_UNIT_PX;
                 for(Button button : side) {
@@ -110,6 +120,8 @@ public class MainMenuFragment extends Fragment {
                     button.setPaddingRelative(height / 8, 0, 0, 0);
                     button.setCompoundDrawablePadding(height / 5);
                 }
+                addSkin.setTextSize(px, mPlayButton.getHeight() * 0.45f);
+                ((android.widget.TextView) view.findViewById(R.id.skin_list_button)).setTextSize(px, mPlayButton.getHeight() * 0.25f);
                 mPlayButton.setPadding(0, 0, 0, 0);
                 mPlayButton.setTextSize(px, mPlayButton.getHeight() * 0.7f);
             });

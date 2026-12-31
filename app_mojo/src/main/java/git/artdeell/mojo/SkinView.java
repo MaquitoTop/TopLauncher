@@ -39,7 +39,7 @@ public class SkinView extends View {
     @Override
     protected void onDraw(Canvas canvas) {
         if(mSkin == null) return;
-        boolean modern = mSkin.getHeight() == 64;
+        boolean modern = mSkin.getHeight() == mSkin.getWidth();
         List<Face> faces = new ArrayList<>();
         part(faces, 0, 28, 8, 8, 8, 0, 0, 0);
         part(faces, 0, 18, 8, 12, 4, 16, 16, 0);
@@ -80,7 +80,8 @@ public class SkinView extends View {
         float scale = Math.min(getWidth() / 22f, getHeight() / 36f);
         double cos = Math.cos(mYaw), sin = Math.sin(mYaw), pc = Math.cos(0.15), ps = Math.sin(0.15);
         Face face = new Face();
-        face.texture = new Rect(u, v, u + w, v + h);
+        int hd = mSkin.getWidth() / 64; // Ely.by also serves larger skins
+        face.texture = new Rect(u * hd, v * hd, (u + w) * hd, (v + h) * hd);
         face.points = new float[6];
         for(int i = 0; i < 3; i++) {
             double px = corners[i * 3] + cx, py = corners[i * 3 + 1] + cy - 16, pz = corners[i * 3 + 2];
