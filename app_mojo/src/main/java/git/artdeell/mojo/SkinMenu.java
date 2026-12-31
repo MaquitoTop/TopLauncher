@@ -8,7 +8,6 @@ import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.drawable.BitmapDrawable;
-import android.util.Base64;
 import android.util.Log;
 import android.util.TypedValue;
 import android.view.Gravity;
@@ -20,7 +19,6 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 
 import org.apache.commons.io.IOUtils;
-import org.json.JSONObject;
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -31,7 +29,6 @@ import java.util.Arrays;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
 
-import git.artdeell.mojo.authenticator.AuthType;
 import git.artdeell.mojo.authenticator.accounts.Account;
 import git.artdeell.mojo.authenticator.accounts.Accounts;
 import git.artdeell.mojo.prefs.LauncherPreferences;
@@ -43,7 +40,6 @@ public class SkinMenu {
     private final Context mContext;
     private final SkinView mModel;
     private final TextView mListButton;
-    private boolean mSkinsTab;
     private int mRequest;
 
     public SkinMenu(View root) {
@@ -55,7 +51,6 @@ public class SkinMenu {
     }
 
     public void showTab(boolean skins) {
-        mSkinsTab = skins;
         int play = skins ? View.GONE : View.VISIBLE;
         int other = skins ? View.VISIBLE : View.GONE;
         for(int id : new int[]{R.id.play_frame, R.id.mc_version_spinner, R.id.edit_profile_button}) {
@@ -72,14 +67,14 @@ public class SkinMenu {
         select(file.getName());
     }
 
-    /** Skins page: the chosen skin from the list. Otherwise the account skin, or Steve when offline. */
+    /** The skin chosen in the list, otherwise the account skin, or Steve when offline. */
     public void refresh() {
         int request = ++mRequest;
         String chosen = LauncherPreferences.DEFAULT_PREF.getString(SELECTED, "");
         File file = new File(folder(), chosen);
         mListButton.setText(R.string.skins_list);
         setListFace(null);
-        if(mSkinsTab && !chosen.isEmpty() && file.isFile()) {
+        if(!chosen.isEmpty() && file.isFile()) {
             Bitmap skin = BitmapFactory.decodeFile(file.getAbsolutePath());
             if(skin != null) {
                 mModel.setSkin(skin);
@@ -201,19 +196,9 @@ public class SkinMenu {
         if(account == null || account.isLocal()) return null;
         File cache = new File(Tools.DIR_CACHE, "skin-full-" + account.profileId + "-" + account.authType.name() + ".png");
         try {
-            String address = null;
-            if(account.authType == AuthType.ELY_BY) {
-                address = "https://skinsystem.ely.by/skins/" + account.username + ".png";
-            } else if(account.authType == AuthType.MICROSOFT) {
-                String profile = IOUtils.toString(new URL("https://sessionserver.mojang.com/session/minecraft/profile/"
-                        + account.profileId.replace("-", "")), "UTF-8");
-                String encoded = new JSONObject(profile).getJSONArray("properties").getJSONObject(0).getString("value");
-                JSONObject textures = new JSONObject(new String(Base64.decode(encoded, Base64.DEFAULT), "UTF-8"))
-                        .getJSONObject("textures");
-                if(textures.has("SKIN")) {
-                    address = textures.getJSONObject("SKIN").getString("url").replace("http://", "https://");
-                }
-            }
+            // the same address the launcher already uses for the account head
+            String address = account.authType.skinUrl == null ? null
+                    : String.format(account.authType.skinUrl, account.username);
             if(address != null) {
                 byte[] bytes = IOUtils.toByteArray(new URL(address));
                 Bitmap skin = BitmapFactory.decodeByteArray(bytes, 0, bytes.length);

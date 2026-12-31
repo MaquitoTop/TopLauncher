@@ -23,6 +23,10 @@ public class SkinView extends View {
 
     public SkinView(Context context, AttributeSet attrs) {
         super(context, attrs);
+        // keep the pixels sharp; newer Android versions smooth bitmaps by default
+        mPaint.setFilterBitmap(false);
+        mPaint.setAntiAlias(false);
+        mPaint.setDither(false);
     }
 
     public void setSkin(Bitmap skin) {
